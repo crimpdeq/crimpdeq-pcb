@@ -88,3 +88,5 @@ usage. The rules below override the skill where they conflict.
 - Fabrication and assembly are at PCBWay: identify parts by manufacturer part
   number (`manufacturerPartNumber`); LCSC codes are sourcing hints only.
 - Regenerate `dist/fab/` with `npm run fab` after any design change.
+- The top silkscreen carries the board revision as the release tag (`v5.0.0` in
+  `index.circuit.tsx`): update it in every release that changes the board.

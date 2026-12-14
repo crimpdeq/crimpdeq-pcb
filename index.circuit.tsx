@@ -950,6 +950,18 @@ export default ({ pours = true }: { pours?: boolean }) => (
       />
     ))}
     <trace from=".TP1 > .pin1" to=".R1 > .pin2" thickness="0.15mm" pcbPath={[".R1 > .pin2"]} />
+    {/* Board revision, as the release tag: boards of different major versions
+        need different firmware. In the free strip right of U1. */}
+    <silkscreentext
+      text="v5.0.0"
+      layer="top"
+      pcbX={7.62}
+      pcbY={6.5}
+      pcbRotation={90}
+      anchorAlignment="center"
+      fontSize={0.9}
+      pcbSx={VISIBLE_SILK}
+    />
 
     {/* ---------------- Indicators ---------------- */}
     {/* LED data series resistor: while Q3 holds D4 off, it limits the current

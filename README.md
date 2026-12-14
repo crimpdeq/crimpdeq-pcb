@@ -31,7 +31,8 @@ powered only while firmware sets the ADS1220 `PSW` bit (see below). This README 
 for the 31.5 mm board, doesn't fit it. It also moves the status LED data to IO20 and
 switches the LED supply with IO2, so V4 firmware doesn't drive the LED on a `main` board
 ([crimpdeq-firmware#106](https://github.com/crimpdeq/crimpdeq-firmware/issues/106)).
-R13 in the LED data line is 1 kΩ instead of 0 Ω.
+R13 in the LED data line is 1 kΩ instead of 0 Ω, and the top silkscreen carries
+the board revision (`v5.0.0`).
 
 ## Board
 
@@ -199,8 +200,9 @@ top/bottom assembly drawings from `scripts/assembly.ts` (bottom mirrored, as see
 from below; the corner triangle marks pin 1, or the cathode of diodes and LEDs).
 
 The silkscreen has no reference designators, which are illegible at this size and
-are on the assembly drawings: its only text is the J3/J4 wire pad labels and the
-EN/GND/BOOT recovery pad labels, as large as the pads and parts around them allow
+are on the assembly drawings: its only text is the board revision (`v5.0.0`, top
+side, right of U1), the J3/J4 wire pad labels and the EN/GND/BOOT recovery pad
+labels, as large as the pads and parts around them allow
 and running along their pad columns. `npm run fab` widens every silkscreen line
 below 0.15 mm (text is stroked at 9 % of its font size) to 0.15 mm, PCBWay's minimum. The polarized diodes (D1, D2, D8) have their
 silkscreen outline closed at the cathode; D3, D7, D9 and D10 are bidirectional.
