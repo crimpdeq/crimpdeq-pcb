@@ -50,7 +50,7 @@ usage. The rules below override the skill where they conflict.
   `npm run verify` and `python3 scripts/routing.py --update`. Do not edit
   `lib/handRoutes.ts` by hand.
 - Schematic-only edits (`schX`, `displayName`, sections) and 3D model offsets
-  do not change routing; confirm that the routed traces are unchanged.
+  do not change routing; `npm run verify` fails if they do.
 - Design rules target PCBWay 4-layer: 5/5 mil, 0.3/0.5 mm vias, 0.3 mm copper
   to edge, 1.6 mm board. 6/6 mil with 0.6 mm vias did not route at this size.
 - `USB_OVERHANG` is limited to ~1.2 mm by the USB-C front shell-leg slots.
