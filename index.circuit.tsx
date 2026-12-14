@@ -42,7 +42,6 @@ const J2_Y = BOTTOM + 5.39 - USB_OVERHANG
 
 // Passive parts: manufacturer part number + distributor code (LCSC) for PCBWay sourcing
 const PARTS = {
-  R0: { mpn: "0402WGF0000TCE", lcsc: "C17168" },
   R10: { mpn: "0402WGF100JTCE", lcsc: "C25077" },
   R1k: { mpn: "0402WGF1001TCE", lcsc: "C11702" },
   R4k7: { mpn: "0402WGF4701TCE", lcsc: "C25900" },
@@ -953,11 +952,15 @@ export default ({ pours = true }: { pours?: boolean }) => (
     <trace from=".TP1 > .pin1" to=".R1 > .pin2" thickness="0.15mm" pcbPath={[".R1 > .pin2"]} />
 
     {/* ---------------- Indicators ---------------- */}
+    {/* LED data series resistor: while Q3 holds D4 off, it limits the current
+        IO20 can push into D4's data input (and through it, its supply) to
+        ~2.6 mA; 1 kOhm with D4's input capacitance stays far below the
+        WS2812 bit timing tolerance (±150 ns). */}
     <resistor
       name="R13"
-      resistance="0"
+      resistance="1k"
       footprint="0402"
-      {...part(PARTS.R0)}
+      {...part(PARTS.R1k)}
       layer="bottom"
       pcbX={-4.3}
       pcbY={-6.869}

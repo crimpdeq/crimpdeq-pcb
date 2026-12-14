@@ -26,11 +26,12 @@ From V2 on, the PCB, firmware, and case share the major version; V1 uses firmwar
 
 V3 firmware and case do not work with V4: its wire pads differ and its load cell is
 powered only while firmware sets the ADS1220 `PSW` bit (see below). This README describes
-`main`, which changes two things since V4. It cuts the board under the ESP32-C3 antenna
+`main`, which changes these things since V4. It cuts the board under the ESP32-C3 antenna
 (17 × 31.5 mm to 17 × 25.75 mm, the antenna overhanging its edge), so case v4.0.0, sized
 for the 31.5 mm board, doesn't fit it. It also moves the status LED data to IO20 and
 switches the LED supply with IO2, so V4 firmware doesn't drive the LED on a `main` board
 ([crimpdeq-firmware#106](https://github.com/crimpdeq/crimpdeq-firmware/issues/106)).
+R13 in the LED data line is 1 kΩ instead of 0 Ω.
 
 ## Board
 
@@ -94,8 +95,9 @@ without touching it.
   powers D4, and the 100 kΩ gate pull-up (R26) keeps it off in deep sleep and reset
   and gives the IO2 strapping pin the pull-up Espressif recommends. The LED data moved
   to IO20 (RXD0, through R13). Firmware must keep the data line low while D4 is off:
-  driven high, it can power D4 through the LED's input. Q3's 3V3 side doesn't run
-  along the ADS1220 supply path (`scripts/drc.ts` checks this).
+  driven high, it can power D4 through the LED's input; R13 (1 kΩ) limits that
+  current to ~2.6 mA. Q3's 3V3 side doesn't run along the ADS1220 supply path
+  (`scripts/drc.ts` checks this).
 - USB-C shield tied directly to GND (R17 0 Ω removed).
 - 3V3 buck laid out after the SY8088 layout notes, with its power copper routed by hand:
   C15's GND pad lines up with the gap between FB and IN, so a 0.8 mm strap reaches
