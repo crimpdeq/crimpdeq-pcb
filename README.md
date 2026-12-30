@@ -180,10 +180,10 @@ line is left without its start. The zip leaves out `F_Fab.gbr` and `B_Fab.gbr`
 
 <https://tscircuit.crimpdeq.com> serves the PCB, schematic and 3D viewer as a
 static site on Cloudflare Pages (project `crimpdeq-tscircuit`).
-`.github/workflows/site.yml` rebuilds and deploys it on every push to `main`
-(repository secret `CLOUDFLARE_API_TOKEN`, Cloudflare Pages: Edit). Both the
-workflow and `npm run site` refuse to publish a routing that differs from
-`scripts/routing.expected.json`.
+`.github/workflows/site.yml` rebuilds and deploys it on every push to `main`, after
+`npm run verify` passes for that commit (repository secret `CLOUDFLARE_API_TOKEN`,
+Cloudflare Pages: Edit). Both the workflow and `npm run site` refuse to publish a
+routing that differs from `scripts/routing.expected.json`.
 
 ```sh
 npm run site          # static site in dist/site/
@@ -209,8 +209,9 @@ silkscreen outline closed at the cathode; D3, D7, D9 and D10 are bidirectional.
 
 `.github/workflows/release.yml` builds the same package on every published GitHub
 release, after `npm run verify` passes, and attaches it to the release as
-`crimpdeq-pcb-<tag>-*` with a `SHA256SUMS` file. Pull requests that change
-the fab scripts and manual runs only build it, as a workflow artifact.
+`crimpdeq-pcb-<tag>-*` with a `SHA256SUMS` file. `.github/workflows/verify.yml`
+verifies and builds it, also on pull requests and manual runs, which only keep it as
+a workflow artifact.
 
 Quote settings: 4 layers, 17 × 25.75 mm, 1.6 mm FR-4, min track/spacing 5/5 mil,
 min hole 0.3 mm, assembly on both sides. The centroid rotations come from

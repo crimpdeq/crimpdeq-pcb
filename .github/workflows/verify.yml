@@ -1,5 +1,7 @@
 # Run `npm run verify` (netlist and routing baselines, placement, build, DRC,
-# shorts and fab copper) on pull requests and pushes to main.
+# shorts and fab copper) and build the PCBWay package (scripts/fab.sh) from its
+# output. Runs on pull requests, and as the first job of site.yml (pushes to
+# main) and release.yml.
 # macOS arm64: the autorouter output differs on Linux x64, and `npm run verify`
 # fails on a routing that differs from scripts/routing.expected.json.
 name: Verify
@@ -7,14 +9,16 @@ name: Verify
 on:
   pull_request:
     paths-ignore: ["**.md", ".agents/**"]
-  push:
-    branches: [main]
-    paths-ignore: ["**.md", ".agents/**"]
+  workflow_call:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
-  group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  # In a called run, github.workflow is the caller's name
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -29,6 +33,23 @@ jobs:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
       - run: npm run verify
+      # Packages the dist/index/circuit.json that verify checked. Not limited to fab
+      # script changes: it takes seconds, and a new part without BOM data also fails it
+      - run: npm run fab
+      - name: Name the files after the release or commit
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          prefix="crimpdeq-pcb-${TAG:-${GITHUB_SHA::7}}"
+          mkdir release
+          for f in dist/fab/*; do cp "$f" "release/$prefix-$(basename "$f")"; done
+          (cd release && shasum -a 256 -- * > "$prefix-SHA256SUMS")
+          ls -l release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pcbway-${{ github.event.release.tag_name || github.sha }}
+          path: release/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
