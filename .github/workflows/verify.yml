@@ -1,7 +1,7 @@
 # Run `npm run verify` (netlist and routing baselines, placement, build, DRC,
 # shorts and fab copper) and build the PCBWay package (scripts/fab.sh) from its
-# output. Runs on pull requests, and as the first job of site.yml (pushes to
-# main) and release.yml.
+# output. Runs on pull requests and as the first job of release.yml; site.yml runs
+# the same checks on pushes to main.
 # macOS arm64: the autorouter output differs on Linux x64, and `npm run verify`
 # fails on a routing that differs from scripts/routing.expected.json.
 name: Verify
