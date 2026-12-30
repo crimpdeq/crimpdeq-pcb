@@ -1,4 +1,4 @@
-# Verify pushes to main (verify.yml), then build the viewer site and deploy it to
+# Verify pushes to main, then build the viewer site and deploy it to
 # https://tscircuit.crimpdeq.com (Cloudflare Pages); manual runs on other branches
 # only verify and build.
 # macOS arm64: the autorouter output differs on Linux x64, and scripts/site.sh
@@ -22,20 +22,27 @@ concurrency:
   queue: max
 
 jobs:
-  verify:
-    name: Verify
-    uses: ./.github/workflows/verify.yml
-
+  # One job, not verify.yml plus a deploy: GitHub cancels a job that gets no macOS
+  # runner in 15 minutes, and a second job would have to wait for another one
   site:
-    needs: verify
+    name: Verify and deploy
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      # The same checks as verify.yml
+      - run: npm run verify
+      - run: npm run fab
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: circuit-${{ github.sha }}
+          path: dist/index/circuit.json
+          if-no-files-found: ignore
       - name: Build
         if: github.ref != 'refs/heads/main'
         run: npm run site
