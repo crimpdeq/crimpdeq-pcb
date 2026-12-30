@@ -1,30 +1,70 @@
-# Crimpdeq Non-Commercial Hardware License
+Crimpdeq Non-Commercial Hardware License 1.0
 
-Copyright © Sergio Gasquez Arcos.
+Copyright © Sergio Gasquez Arcos
 
-The files in this repository are provided for personal, educational,
-research, repair, and non-commercial use only.
+1. Scope
 
-This license does not apply to files distributed under their own license,
-such as `.agents/skills/tscircuit/` (MIT, see its `LICENSE`). Those files
-remain under their respective licenses.
+This license covers original Crimpdeq hardware designs, including their
+source files, schematics, layouts, CAD models, manufacturing and assembly
+files, and exports such as Gerber, STL and 3MF files. It also covers the
+design-specific scripts supplied with them, unless marked otherwise.
+"Design" below includes these materials and modifications to them.
 
-You may:
-- view, study, and modify the files;
-- manufacture PCBs, cases, or parts for your own personal use;
-- share modified versions non-commercially, provided this license and
-  attribution are preserved.
+Separately licensed materials and third-party works retain their own terms.
+See any accompanying NOTICE for exceptions and attribution. This license
+grants only rights the licensor controls. It does not withdraw permissions
+previously granted or limit uses allowed by law.
 
-You may not, without prior written permission:
-- sell PCBs, PCB assemblies, 3D-printed cases, kits, or assembled devices
-  based on these files;
-- offer manufacturing, printing, assembly, or fulfillment services based on
-  these files;
-- use the Crimpdeq name, logo, or branding for commercial products;
-- imply endorsement by the original author.
+2. Permitted uses
 
-Commercial licensing is available by permission.
+You may study, copy, modify, make, have made, use and repair the Design and
+physical items based on it for personal, educational or research purposes
+that are non-commercial. You may build for yourself or for a class or lab
+and give away items for these purposes, subject to section 4.
 
-Contact: sergio.gasquez@gmail.com
+Non-commercial means the use is not primarily intended for commercial
+advantage or monetary compensation. The restrictions on sales in section 5
+apply even if no profit is made.
 
-THE FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+3. Paid fabrication for a permitted use
+
+You may send files to a service provider and pay it to fabricate, print,
+assemble, repair and deliver items on your behalf for a use allowed above.
+The provider may copy and process the files as needed to fulfill that
+order and charge for its services, including parts, materials and shipping.
+This includes normal minimum order quantities. It does not authorize the
+provider to keep stock for sale, list the Design as a product, reuse your
+files for other customers or distribute them independently.
+
+4. Sharing and attribution
+
+You may share original or modified Design files free of charge for the
+permitted purposes. Keep the copyright and attribution notices, include
+this license, identify your changes and license your modifications to the
+Design under these same terms. Preserve any separate notices that apply.
+When giving away physical items, include the attribution and a copy of or
+link to this license, for example in the accompanying instructions.
+
+5. Restrictions
+
+Except for section 3, you need prior written permission to:
+- sell or offer for sale the Design or items based on it, including modified
+  or rebranded versions, individual parts, PCBs, printed cases, kits and
+  assembled devices;
+- manufacture for sale, rent out items, provide paid services using the
+  Design or items, or otherwise exploit them commercially.
+
+You may identify the project and reproduce its markings as part of a
+permitted build. No right to market products under the Crimpdeq name or
+logo or to imply endorsement is granted.
+
+For commercial permission, contact sergio.gasquez@gmail.com.
+
+6. Warranty and liability
+
+The Design is provided "as is", without express or implied warranties,
+including merchantability, fitness for a particular purpose and
+noninfringement. You are responsible for assessing the safety and
+suitability of your build. To the extent permitted by law, the licensor
+is not liable for claims or damages, including personal injury or property
+damage, arising from the Design or the manufacture or use of any item.
