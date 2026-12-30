@@ -1,0 +1,16 @@
+Crimpdeq PCB design history
+
+The original KiCad design was based on the Rust ESP Board
+(ESP32-C3-DevKit-RUST-1) by the esp-rs project:
+https://github.com/esp-rs/esp-rust-board
+Upstream license: CERN-OHL-P-2.0 (see LICENSE-CERN-OHL).
+
+On 2025-12-30 Sergio Gasquez published the initial Crimpdeq adaptation,
+removing unused sensors and adding force measurement circuitry. Revision 3
+(2026-10-13) uses an ADS1220 load-cell front end. The tscircuit port was
+started on 2026-09-25 and replaced the KiCad sources on 2026-11-13.
+See https://github.com/crimpdeq/crimpdeq-pcb for the full change history.
+
+The Crimpdeq hardware terms apply to original Crimpdeq contributions.
+Upstream permissions and previous grants remain in effect. In particular,
+the v1.0.0 and v1.0.1 tags include LICENSE-MIT and LICENSE-APACHE.

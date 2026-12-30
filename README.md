@@ -309,8 +309,20 @@ The PCB was sponsored by [PCBWay](https://www.pcbway.com/), thank you! Working w
 
 ## License
 
-This repository is source-available for personal and educational use only.
+The [Crimpdeq Non-Commercial Hardware License 1.0](LICENSE) lets you build,
+modify and repair the hardware for non-commercial personal use, teaching
+or research. You may pay a fabricator to make parts for your own build.
+Share files for free with credit, identify changes and keep the same license.
+Selling parts, kits or finished devices requires prior written permission.
 
-Commercial manufacture, sale of PCBs, sale of 3D-printed cases, kits, or assembled Crimpdeq devices requires prior written permission.
+Local fabrication packages and release downloads include the license and notices.
+See the [design history](NOTICE) and [CERN-OHL-P 2.0](LICENSE-CERN-OHL)
+for the upstream Rust ESP Board. Earlier releases keep their original terms.
+The [tscircuit skill](.agents/skills/tscircuit/LICENSE) retains its MIT
+license. Manufacturer datasheets and third-party component models retain
+their own terms.
 
-The vendored tscircuit skill in `.agents/skills/tscircuit/` keeps its own MIT license.
+Original Crimpdeq documentation and illustrations are licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit Crimpdeq, indicate changes and share
+adaptations under the same license for non-commercial use. Third-party
+material retains its own terms.

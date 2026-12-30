@@ -2,6 +2,7 @@
 # Build the PCBWay order package from dist/index/circuit.json into dist/fab/:
 #   pcbway_gerbers.zip (Gerbers + drills), pcbway_bom.csv, pcbway_centroid.csv,
 #   assembly-top.svg / assembly-bottom.svg (bottom mirrored, viewed from the bottom)
+#   LICENSE.txt, LICENSE-CERN-OHL.txt and NOTICE.txt
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$PWD/node_modules/.bin:$PATH"
@@ -65,4 +66,5 @@ mv "$tmp/pcbway_gerbers.zip" "$out/pcbway_gerbers.zip"
 
 python3 scripts/pcbway.py
 bun scripts/assembly.ts dist/index/circuit.json "$out" > /dev/null
+for f in LICENSE LICENSE-CERN-OHL NOTICE; do cp "$f" "$out/$f.txt"; done
 ls -1 "$out"
