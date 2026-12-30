@@ -43,7 +43,6 @@ jobs:
         run: |
           prefix="crimpdeq-pcb-${TAG:-${GITHUB_SHA::7}}"
           mkdir release
-          for f in LICENSE LICENSE-CERN-OHL NOTICE; do cp "$f" "release/$prefix-$f.txt"; done
           for f in dist/fab/*; do cp "$f" "release/$prefix-$(basename "$f")"; done
           (cd release && shasum -a 256 -- * > "$prefix-SHA256SUMS")
           ls -l release
