@@ -14,9 +14,12 @@ on:
 permissions:
   contents: read
 
-# One run at a time and never cancelled: deploys finish, and in push order
+# One run at a time and never cancelled: deploys finish, and in push order. By
+# default a new run would replace the pending one, so re-running an old run could
+# drop the newest deploy.
 concurrency:
   group: site-${{ github.ref }}
+  queue: max
 
 jobs:
   verify:
